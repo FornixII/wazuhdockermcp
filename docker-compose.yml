@@ -1,0 +1,24 @@
+services:
+  wazuh-mcp:
+    build: .
+    image: wazuh-mcp:latest
+    container_name: wazuh-mcp
+    restart: unless-stopped
+    # Loads WAZUH_* and MCP_* settings from .env (copy from .env.example).
+    env_file:
+      - .env
+    environment:
+      MCP_TRANSPORT: streamable-http
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: "8000"
+    ports:
+      - "8000:8000"
+    # If Wazuh runs in another compose project on the same host, either join its
+    # network here or point WAZUH_API_URL / WAZUH_INDEXER_URL at reachable hosts.
+    # networks:
+    #   - wazuh
+
+# networks:
+#   wazuh:
+#     external: true
+#     name: single-node_default

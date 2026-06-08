@@ -1,0 +1,47 @@
+<evaluation>
+  <!--
+    Read-only evaluation questions for the Wazuh MCP server. Answers depend on
+    the specific deployment; treat these as a template and fill in expected
+    answers against your own environment before scoring.
+  -->
+  <qa_pair>
+    <question>How many agents are currently in the 'disconnected' state? Use the agent status summary rather than counting individual agents.</question>
+    <answer>FILL_IN: integer count from wazuh_get_agents_summary disconnected field</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Which single agent generated the most alerts in the last 24 hours, and how many? Use the alert summary aggregation.</question>
+    <answer>FILL_IN: agent name and count from wazuh_alert_summary top_agents[0]</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>What is the highest-CVSS-base-score vulnerability currently detected across all agents, and which CVE is it?</question>
+    <answer>FILL_IN: CVE id from wazuh_search_vulnerabilities sorted by score desc, top result</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many distinct operating systems are present across the agent fleet?</question>
+    <answer>FILL_IN: count of items from wazuh_get_agents_os_summary</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Are all cluster nodes reporting healthy and in sync? Identify any node whose sync status is not normal.</question>
+    <answer>FILL_IN: node names with abnormal status from wazuh_get_cluster_healthcheck, or 'all healthy'</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>What is the MITRE ATT&CK technique name for external ID T1059?</question>
+    <answer>Command and Scripting Interpreter</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many agents are running a version older than the manager (outdated)?</question>
+    <answer>FILL_IN: total from wazuh_get_outdated_agents</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many Critical-severity vulnerabilities exist across the deployment? Use the vulnerability summary by severity.</question>
+    <answer>FILL_IN: Critical bucket count from wazuh_vulnerability_summary by_severity</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>In the last 24 hours, how many alerts had a rule level of 10 or higher?</question>
+    <answer>FILL_IN: total from wazuh_search_alerts with min_level=10 (use total field)</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Which RBAC role is assigned to the currently authenticated API user?</question>
+    <answer>FILL_IN: roles from wazuh_whoami</answer>
+  </qa_pair>
+</evaluation>
